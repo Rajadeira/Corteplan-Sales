@@ -336,6 +336,34 @@ export interface FollowupRecord extends RecordModel {
   }
 }
 
+export type TaskPriority = 'Baixa' | 'Média' | 'Alta'
+
+export interface KanbanColumnRecord extends RecordModel {
+  title: string
+  order: number
+  created: string
+  updated: string
+}
+
+export interface TaskRecord extends RecordModel {
+  title: string
+  description?: string
+  column: string
+  position: number
+  priority: TaskPriority
+  due_date?: string
+  assignee?: string
+  created_by?: string
+  created: string
+  updated: string
+  expand?: {
+    column?: KanbanColumnRecord
+    assignee?: AppUserRecord
+    created_by?: AppUserRecord
+    [key: string]: unknown
+  }
+}
+
 export interface NotificationRecord extends RecordModel {
   user: string
   type?: string

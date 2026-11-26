@@ -21,6 +21,7 @@ import {
   Loader2,
   DollarSign,
   FileSpreadsheet,
+  KanbanSquare,
 } from 'lucide-react'
 import {
   Dialog,
@@ -60,6 +61,7 @@ const navItems = [
   { name: 'Pedidos', path: '/pedidos', icon: PackageCheck, adminOnly: false },
   { name: 'Itens', path: '/itens', icon: Package, adminOnly: false },
   { name: 'Clientes', path: '/clientes', icon: Users, adminOnly: false },
+  { name: 'Tarefas', path: '/tarefas', icon: KanbanSquare, adminOnly: false },
   { name: 'Usuários', path: '/usuarios', icon: UserCheck, adminOnly: true },
   { name: 'Financeiro', path: '/financeiro', icon: DollarSign, adminOnly: true },
   { name: 'Configurações', path: '/configuracoes', icon: Settings, adminOnly: true },
@@ -361,6 +363,7 @@ export default function Layout() {
     if (path === '/pedidos') return 'Pedidos'
     if (path.startsWith('/pedidos/')) return 'Detalhes do Pedido'
     if (path === '/itens') return 'Catálogo de Itens'
+    if (path === '/tarefas') return 'Quadro de Tarefas'
     if (path === '/usuarios') return 'Usuários'
     if (path.startsWith('/financeiro')) return 'Módulo Financeiro & Fiscal'
     if (path === '/configuracoes') return 'Configurações do Sistema'

@@ -22,6 +22,7 @@ import Users from './pages/Users'
 import Items from './pages/Items'
 import SettingsPage from './pages/Settings'
 import Financial from './pages/Financial'
+import Tasks from './pages/Tasks'
 import NotFound from './pages/NotFound'
 const App = () => (
   <BrowserRouter>
@@ -53,6 +54,7 @@ const App = () => (
             <Route path="/pedidos" element={<Orders />} />
             <Route path="/pedidos/:id" element={<OrderDetail />} />
             <Route path="/itens" element={<Items />} />
+            <Route path="/tarefas" element={<Tasks />} />
             <Route
               path="/usuarios"
               element={

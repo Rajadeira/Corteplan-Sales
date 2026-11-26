@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-17T21:13:09.724Z",
+  "generatedAt": "2026-11-26T10:05:04.280Z",
   "collections": [
     {
       "name": "users",
@@ -1628,6 +1628,131 @@
         "CREATE UNIQUE INDEX idx_supplier_invoices_key ON supplier_invoices (access_key)",
         "CREATE INDEX idx_supplier_invoices_date ON supplier_invoices (issue_date DESC)",
         "CREATE INDEX idx_supplier_invoices_cnpj ON supplier_invoices (supplier_cnpj)"
+      ]
+    },
+    {
+      "name": "kanban_columns",
+      "type": "base",
+      "apiRules": {
+        "list": "@request.auth.id != \"\"",
+        "view": "@request.auth.id != \"\"",
+        "create": "@request.auth.id != \"\"",
+        "update": "@request.auth.id != \"\"",
+        "delete": "@request.auth.role = \"Administrador\""
+      },
+      "fields": [
+        {
+          "name": "title",
+          "type": "text",
+          "required": true,
+          "system": false
+        },
+        {
+          "name": "order",
+          "type": "number",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "created",
+          "type": "autodate",
+          "required": false,
+          "system": false,
+          "autodateTriggers": ["onCreate"]
+        },
+        {
+          "name": "updated",
+          "type": "autodate",
+          "required": false,
+          "system": false,
+          "autodateTriggers": ["onCreate", "onUpdate"]
+        }
+      ],
+      "indexes": ["CREATE INDEX idx_kanban_columns_order ON kanban_columns (order)"]
+    },
+    {
+      "name": "tasks",
+      "type": "base",
+      "apiRules": {
+        "list": "@request.auth.id != \"\"",
+        "view": "@request.auth.id != \"\"",
+        "create": "@request.auth.id != \"\"",
+        "update": "@request.auth.id != \"\"",
+        "delete": "@request.auth.id != \"\""
+      },
+      "fields": [
+        {
+          "name": "title",
+          "type": "text",
+          "required": true,
+          "system": false
+        },
+        {
+          "name": "description",
+          "type": "text",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "column",
+          "type": "relation",
+          "required": true,
+          "system": false,
+          "collectionRef": "kanban_columns"
+        },
+        {
+          "name": "position",
+          "type": "number",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "priority",
+          "type": "select",
+          "required": true,
+          "system": false,
+          "selectValues": ["Baixa", "Média", "Alta"]
+        },
+        {
+          "name": "due_date",
+          "type": "date",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "assignee",
+          "type": "relation",
+          "required": false,
+          "system": false,
+          "collectionRef": "users"
+        },
+        {
+          "name": "created_by",
+          "type": "relation",
+          "required": false,
+          "system": false,
+          "collectionRef": "users"
+        },
+        {
+          "name": "created",
+          "type": "autodate",
+          "required": false,
+          "system": false,
+          "autodateTriggers": ["onCreate"]
+        },
+        {
+          "name": "updated",
+          "type": "autodate",
+          "required": false,
+          "system": false,
+          "autodateTriggers": ["onCreate", "onUpdate"]
+        }
+      ],
+      "indexes": [
+        "CREATE INDEX idx_tasks_column_position ON tasks (column, position)",
+        "CREATE INDEX idx_tasks_assignee ON tasks (assignee)",
+        "CREATE INDEX idx_tasks_priority ON tasks (priority)",
+        "CREATE INDEX idx_tasks_due_date ON tasks (due_date)"
       ]
     }
   ]
